@@ -55,7 +55,7 @@ export function exportInWarehouseApplyAudit(query) {
 //查询供应商列表
 export function listSupplier(query){
 	return request({
-		url: '/scm/supplier/list',
+		url: '/purchase/supplierAudit/list',
 		method: 'get',
 		params: query
 	})
