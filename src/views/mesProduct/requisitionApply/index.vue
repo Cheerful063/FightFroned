@@ -138,16 +138,7 @@
 				<el-form-item label="领料单号" prop="serialNo">
 					<el-input v-model="form.serialNo" placeholder="请输入流水号" />
 				</el-form-item>
-				<!-- 				<el-form-item label="生产计划id" prop="planId">
-					<el-input v-model="form.planId" placeholder="请输入生产计划id" />
-				</el-form-item>
-
-
-				<el-form-item label="领取单号" prop="">
-					<el-input v-model="form.scheduleId" placeholder="请输入计划排产id" />
-				</el-form-item> -->
 				<el-form-item label="计划排产" prop="scheduleId">
-					<!-- <el-input v-model="form.scheduleId" placeholder="请输入计划排产id" /> -->
 					<el-select v-model="form.scheduleId" >
 						<el-option v-for="s in scheduleList" :key="s.id" :label="s.serialNo" :value="s.id"></el-option>
 					</el-select>
@@ -230,11 +221,16 @@
 					ref="mesMaterialRequisitionDetail">
 					<el-table-column type="selection" width="50" align="center" />
 					<el-table-column label="序号" align="center" prop="index" width="50" />
-					<el-table-column label="物料" prop="materialName" width="150">
-						<template #default="scope">
-							<el-input v-model="scope.row.materialName" placeholder="请输入物料档案id" />
-						</template>
+					<el-table-column label="物料" prop="materialName" width="180">
+					    <template #default="scope">
+					        <el-input v-model="scope.row.materialName" placeholder="请选择物料" readonly>
+					            <template #append>
+					                <el-button @click="currentDetail = scope.row; openMaterialSelect = true">选择</el-button>
+					            </template>
+					        </el-input>
+					    </template>
 					</el-table-column>
+					
 					<el-table-column label="型号" prop="materialModel" width="120" />
 					<el-table-column label="规格" prop="materialSpec" width="120" />
 					<el-table-column label="单位" prop="materialUnit" width="80" />
@@ -266,10 +262,13 @@
 				</div>
 			</template>
 		</el-dialog>
+		<MaterialSelect :open="openMaterialSelect" @onCancel="openMaterialSelect = false"
+		    @onSelected="handleMaterialSelected"></MaterialSelect>
 	</div>
 </template>
 
 <script setup name="RequisitionApply">
+	import MaterialSelect from "@/components/Material/MaterialSelect"
 	import { listUser } from "@/api/system/user"
 	import {
 		listRequisitionApply,
@@ -282,7 +281,8 @@
 	const {
 		proxy
 	} = getCurrentInstance();
-
+	
+	
 
 
 
@@ -536,6 +536,18 @@
 		listUser({pageNum:1,pageSize:999}).then(res => {
 			userList.value = res.rows;
 		})
+	}
+	
+	const openMaterialSelect = ref(false);
+	const currentDetail = ref({})
+	function handleMaterialSelected(rows) {
+	    const row = rows[0];
+	    currentDetail.value.materialId = row.id;
+	    currentDetail.value.materialName = row.name;
+	    currentDetail.value.materialModel = row.model;
+	    currentDetail.value.materialSpec = row.specification;
+	    currentDetail.value.materialUnit = row.unit;
+	    openMaterialSelect.value = false;
 	}
 	
 	getUserList();

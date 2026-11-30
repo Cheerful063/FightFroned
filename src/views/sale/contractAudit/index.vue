@@ -99,7 +99,7 @@
 			<el-table-column label="操作" align="center" class-name="small-padding fixed-width">
 				<template #default="scope">
 					<el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
-						v-hasPermi="['sale:contractAudit:audit']">详情
+						v-hasPermi="['sale:contractAudit:edit']">详情
 					</el-button>
 				</template>
 			</el-table-column>
