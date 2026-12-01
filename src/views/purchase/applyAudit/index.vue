@@ -412,6 +412,7 @@
 	
 	function yesPass(){
 		form.value.auditStatus = '1';
+		form.value.applyStatus = '2';
 		form.value.auditUser = userStore.id;
 		form.value.auditTime = proxy.parseTime(new Date());
 		updateApplyAudit(form.value).then(res => {
@@ -423,6 +424,7 @@
 	
 	function noPass(){
 		form.value.auditStatus = '0';
+		form.value.applyStatus = '2';
 		form.value.auditUser = userStore.id;
 		form.value.auditTime = proxy.parseTime(new Date());
 		updateApplyAudit(form.value).then(res => {
