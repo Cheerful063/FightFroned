@@ -3,7 +3,7 @@ import request from '@/utils/request'
 // 查询产品承运申请列表
 export function listCarrierApplyAudit(query) {
   return request({
-    url: '/transportApply/carrierApplyAudit/list',
+    url: '/transportApply/carrierApply/list',
     method: 'get',
     params: query
   })
@@ -12,7 +12,7 @@ export function listCarrierApplyAudit(query) {
 // 查询产品承运申请详细
 export function getCarrierApplyAudit(id) {
   return request({
-    url: '/transportApply/carrierApplyAudit/' + id,
+    url: '/transportApply/carrierApply/' + id,
     method: 'get'
   })
 }
@@ -20,7 +20,7 @@ export function getCarrierApplyAudit(id) {
 // 新增产品承运申请
 export function addCarrierApplyAudit(data) {
   return request({
-    url: '/transportApply/carrierApplyAudit',
+    url: '/transportApply/carrierApply',
     method: 'post',
     data: data
   })
@@ -29,7 +29,7 @@ export function addCarrierApplyAudit(data) {
 // 修改产品承运申请
 export function updateCarrierApplyAudit(data) {
   return request({
-    url: '/transportApply/carrierApplyAudit',
+    url: '/transportApply/carrierApply',
     method: 'put',
     data: data
   })
@@ -38,7 +38,7 @@ export function updateCarrierApplyAudit(data) {
 // 删除产品承运申请
 export function delCarrierApplyAudit(id) {
   return request({
-    url: '/transportApply/carrierApplyAudit/' + id,
+    url: '/transportApply/carrierApply/' + id,
     method: 'delete'
   })
 }
@@ -46,7 +46,7 @@ export function delCarrierApplyAudit(id) {
 // 导出产品承运申请
 export function exportCarrierApplyAudit(query) {
   return request({
-    url: '/transportApply/carrierApplyAudit/export',
+    url: '/transportApply/carrierApply/export',
     method: 'get',
     params: query
   })

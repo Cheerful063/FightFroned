@@ -55,29 +55,6 @@
 			</el-form-item>
 		</el-form>
 
-		<el-row :gutter="10" class="mb8">
-			<el-col :span="1.5">
-				<el-button type="primary" plain icon="Plus" @click="handleAdd"
-					v-hasPermi="['transportApply:carrierApplyAudit:add']">新增
-				</el-button>
-			</el-col>
-			<el-col :span="1.5">
-				<el-button type="success" plain icon="Edit" :disabled="single" @click="handleUpdate"
-					v-hasPermi="['transportApply:carrierApplyAudit:edit']">修改
-				</el-button>
-			</el-col>
-			<el-col :span="1.5">
-				<el-button type="danger" plain icon="Delete" :disabled="multiple" @click="handleDelete"
-					v-hasPermi="['transportApply:carrierApplyAudit:remove']">删除
-				</el-button>
-			</el-col>
-			<el-col :span="1.5">
-				<el-button type="warning" plain icon="Download" @click="handleExport"
-					v-hasPermi="['transportApply:carrierApplyAudit:export']">导出
-				</el-button>
-			</el-col>
-			<right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
-		</el-row>
 
 		<el-table v-loading="loading" :data="carrierApplyAuditList" @selection-change="handleSelectionChange">
 			<el-table-column type="selection" width="55" align="center" />
@@ -130,7 +107,7 @@
 		<!-- 添加或修改产品承运申请对话框 -->
 		<el-dialog :title="title" v-model="open" width="1000px" append-to-body>
 			<el-form ref="carrierApplyAuditRef" :model="form" :rules="rules" label-width="80px">
-				<el-form-item label="流水号" prop="serialNo">
+				<el-form-item label="单据号" prop="serialNo">
 					<el-input v-model="form.serialNo" placeholder="请输入流水号" disabled/>
 				</el-form-item>
 				<el-form-item label="客户" prop="customerName">
