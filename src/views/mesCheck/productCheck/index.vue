@@ -186,7 +186,7 @@
 		<ProductFinishSelect :open="finishSelectOpen" @onSelected="handleFinishSelected"
 		    @onCancel="finishSelectOpen = false" />
 		<!-- 选择检验标准 -->
-		<StandardSelect :open="standardSelectOpen" checkType="2"
+		<StandardSelect :open="standardSelectOpen" 
 		    @onStandardSelected="handleStandardSelected"
 		    @onStandardCancel="standardSelectOpen = false" />
 	</div>
