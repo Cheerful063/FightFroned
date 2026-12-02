@@ -16,8 +16,6 @@
 				<el-select v-model="queryParams.supplierId" placeholder="请选择供应商" clearable>
 					<el-option v-for="s in supplierList" :key="s.id" :label="s.name" :value="s.id"></el-option>
 				</el-select>
-
-
 			</el-form-item>
 			<el-form-item label="合同号" prop="contactNo">
 				<el-input v-model="queryParams.contactNo" placeholder="请输入合同编号" clearable @keyup.enter="handleQuery" />
