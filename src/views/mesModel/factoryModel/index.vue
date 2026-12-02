@@ -1,6 +1,6 @@
 <template>
 	<div class="app-container">
-		<el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
+		<el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="100px">
 			<el-form-item label="生产线名称" prop="productLineName">
 				<el-input v-model="queryParams.productLineName" placeholder="请输入生产线名称" clearable
 					@keyup.enter="handleQuery" />

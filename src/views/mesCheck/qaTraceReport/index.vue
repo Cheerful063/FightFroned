@@ -163,7 +163,7 @@
 		//检验人处理 姓名=>userId
 		const kw = queryParams.value.checkUserName;
 		if(kw){
-			const hit = userList.value.find(u => u.userName && u.userName.includes(kw));
+			const hit = userList.value.find(u => u.nickName && u.nickName.includes(kw));
 			queryParams.value.checkUser = hit ? String(hit.userId) : "-1";
 		}else{
 			queryParams.value.checkUser = null;

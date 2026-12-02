@@ -1,11 +1,11 @@
 <template>
 	<div class="app-container">
 		<el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-			<el-form-item label="生产日期" style="width: 308px">
+			<el-form-item label="生产日期" style="width: 308px;font-weight: bold;">
 				<el-date-picker v-model="daterangeProductDate" value-format="YYYY-MM-DD" type="daterange"
 					range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
 			</el-form-item>
-			<el-form-item label="交货日期" style="width: 308px">
+			<el-form-item label="交货日期" style="width: 308px;font-weight: bold;">
 				<el-date-picker v-model="daterangeDeliveryDate" value-format="YYYY-MM-DD" type="daterange"
 					range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
 			</el-form-item>

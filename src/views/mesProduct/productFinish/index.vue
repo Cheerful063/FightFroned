@@ -1,16 +1,16 @@
 <template>
 	<div class="app-container">
 		<el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
-			<el-form-item label="生产计划" prop="planId">
-				<el-input v-model="queryParams.planId" placeholder="请输入生产计划" clearable @keyup.enter="handleQuery" />
+			<el-form-item label="生产计划" prop="planNo">
+				<el-input v-model="queryParams.planNo" placeholder="请输入生产计划" clearable @keyup.enter="handleQuery" />
 			</el-form-item>
-			<el-form-item label="生产作业" prop="jobId">
-				<el-input v-model="queryParams.jobId" placeholder="请输入生产作业" clearable @keyup.enter="handleQuery" />
+			<el-form-item label="生产作业" prop="jobName">
+				<el-input v-model="queryParams.jobName" placeholder="请输入生产作业" clearable @keyup.enter="handleQuery" />
 			</el-form-item>
-			<el-form-item label="产品" prop="materialId">
-				<el-input v-model="queryParams.materialId" placeholder="请输入产品" clearable @keyup.enter="handleQuery" />
+			<el-form-item label="产品" prop="productName">
+				<el-input v-model="queryParams.productName" placeholder="请输入产品" clearable @keyup.enter="handleQuery" />
 			</el-form-item>
-			<el-form-item label="完工日期" style="width: 308px">
+			<el-form-item label="完工日期" style="width: 308px;font-weight: bold;">
 				<el-date-picker v-model="daterangeFinishDate" value-format="YYYY-MM-DD" type="daterange"
 					range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
 			</el-form-item>
@@ -205,6 +205,9 @@
 			finishDate: null,
 			batchNo: null,
 			status: null,
+			planNo: null,
+			jobName: null,
+			productName: null
 		},
 		rules: {
 			batchNo: [{

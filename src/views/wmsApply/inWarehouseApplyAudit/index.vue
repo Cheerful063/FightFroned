@@ -310,6 +310,7 @@
 			auditUser: null,
 			auditTime: null,
 			auditStatus: null,
+			contractNo: null
 		},
 		rules: {}
 	});

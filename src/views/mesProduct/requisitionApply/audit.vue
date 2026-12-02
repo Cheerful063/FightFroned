@@ -1,7 +1,7 @@
 <template>
 	<div class="app-container">
 		<el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="100px">
-			<el-form-item label="领取单号" prop="serialNo">
+			<el-form-item label="领料单号" prop="serialNo">
 				<el-input v-model="queryParams.serialNo" placeholder="请输入领取单号" clearable @keyup.enter="handleQuery" />
 			</el-form-item>
 			<el-form-item label="领取日期" style="width: 308px;font-weight: bold;">

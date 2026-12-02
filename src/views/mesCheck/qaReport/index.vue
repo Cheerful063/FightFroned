@@ -63,9 +63,6 @@
 		listQaReport
 	} from '@/api/mesCheck/qaReport'
 	
-	import {
-		listUser
-	} from "@/api/system/user"
 
 	const showSearch = ref(true)
 	const loading = ref(true)
@@ -92,7 +89,6 @@
 
 
 
-
 	function getList() {
 		loading.value = true;
 		queryParams.value.params = {};
@@ -101,6 +97,7 @@
 			queryParams.value.params['beginProductDate'] = daterangeProductDate.value[0] + " 00:00:00";
 			queryParams.value.params['endProductDate'] = daterangeProductDate.value[1] + " 23:59:59"
 		}
+		
 		listQaReport(queryParams.value).then(res => {
 			qaReportList.value = res.rows
 			total.value = res.total

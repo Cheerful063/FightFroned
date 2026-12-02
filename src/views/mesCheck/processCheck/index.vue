@@ -85,7 +85,7 @@
 			</el-table-column>
 			<el-table-column label="检验人" align="center" prop="checkUserName" />
 			<el-table-column label="检验时间" align="center" prop="checkDate" />
-			<el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+			<el-table-column label="操作" align="center" width="160px" class-name="small-padding fixed-width">
 				<template #default="scope">
 					<el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
 						v-hasPermi="['mesCheck:processCheck:edit']">修改
@@ -316,7 +316,7 @@
 		}
 		const kw = queryParams.value.checkUserName;
 		if(kw){
-			const hit = userList.value.find(u => u.userName && u.userName.includes(kw));
+			const hit = userList.value.find(u => u.userName && u.nickName.includes(kw));
 			queryParams.value.checkUser = hit ? String(hit.userId) : "-1"
 		}else{
 			queryParams.value.checkUser = null;

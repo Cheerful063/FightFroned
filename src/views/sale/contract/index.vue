@@ -124,7 +124,7 @@
 					<dict-tag :options="audit_status" :value="scope.row.auditStatus" />
 				</template>
 			</el-table-column>
-			<el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+			<el-table-column label="操作" width="160px" align="center" class-name="small-padding fixed-width">
 				<template #default="scope">
 					<el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
 						v-hasPermi="['sale:contract:edit']">修改
@@ -405,6 +405,11 @@
 			queryParams.value.params["beginApplyTime"] = daterangeApplyTime.value[0];
 			queryParams.value.params["endApplyTime"] = daterangeApplyTime.value[1];
 		}
+		if (null != daterangeAuditTime && '' != daterangeAuditTime) {
+		    queryParams.value.params["beginAuditTime"] = daterangeAuditTime.value[0];
+		    queryParams.value.params["endAuditTime"] = daterangeAuditTime.value[1];
+		}
+
 		listContract(queryParams.value).then(response => {
 			contractList.value = response.rows;
 			total.value = response.total;
@@ -459,6 +464,7 @@
 		daterangeDeliveryDate.value = [];
 		daterangeSignDate.value = [];
 		daterangeApplyTime.value = [];
+		daterangeAuditTime.value = [];
 		proxy.resetForm("queryRef");
 		handleQuery();
 	}

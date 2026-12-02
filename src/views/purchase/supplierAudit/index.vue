@@ -7,8 +7,8 @@
 			<el-form-item label="联系人" prop="contact">
 				<el-input v-model="queryParams.contact" placeholder="请输入联系人" clearable @keyup.enter="handleQuery" />
 			</el-form-item>
-			<el-form-item label="申请人" prop="applyUser">
-				<el-input v-model="queryParams.applyUser" placeholder="请输入申请人" clearable @keyup.enter="handleQuery" />
+			<el-form-item label="申请人" prop="applyUserName">
+				<el-input v-model="queryParams.applyUserName" placeholder="请输入申请人" clearable @keyup.enter="handleQuery" />
 			</el-form-item>
 			<el-form-item label="申请时间" style="width: 308px;font-weight: bold;">
 				<el-date-picker v-model="daterangeApplyTime" value-format="YYYY-MM-DD" type="daterange"
@@ -264,6 +264,7 @@
 			auditUser: null,
 			auditTime: null,
 			auditStatus: null,
+			applyUserName: null
 		},
 		rules: {}
 	});
@@ -286,6 +287,16 @@
 			queryParams.value.params["beginAuditTime"] = daterangeAuditTime.value[0];
 			queryParams.value.params["endAuditTime"] = daterangeAuditTime.value[1];
 		}
+		
+		const kw = queryParams.value.applyUserName;
+		if(kw){
+			const hit = userList.value.find(u => u.nickName && u.nickName.includes(kw));
+			queryParams.value.applyUser = hit ? String(hit.userId) : '-1';
+		}else{
+			queryParams.value.applyUser = null;
+		}
+		
+		
 		listSupplierAudit(queryParams.value).then(response => {
 			supplierAuditList.value = response.rows;
 			total.value = response.total;

@@ -4,11 +4,11 @@
 			<el-form-item label="作业名称" prop="name">
 				<el-input v-model="queryParams.name" placeholder="请输入作业名称" clearable @keyup.enter="handleQuery" />
 			</el-form-item>
-			<el-form-item label="开始时间" style="width: 308px">
+			<el-form-item label="开始时间" style="width: 308px;font-weight: bold;">
 				<el-date-picker v-model="daterangeStartTime" value-format="YYYY-MM-DD" type="daterange"
 					range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
 			</el-form-item>
-			<el-form-item label="结束时间" style="width: 308px">
+			<el-form-item label="结束时间" style="width: 308px;font-weight: bold;">
 				<el-date-picker v-model="daterangeEndTime" value-format="YYYY-MM-DD" type="daterange"
 					range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
 			</el-form-item>
@@ -134,9 +134,13 @@
 					@selection-change="handleMesProductJobMaterialSelectionChange" ref="mesProductJobMaterial">
 					<el-table-column type="selection" width="50" align="center" />
 					<el-table-column label="序号" align="center" prop="index" width="auto" />
-					<el-table-column label="物料" prop="materialName" width="auto">
+					<el-table-column label="物料" prop="materialName" width="auto" >
 						<template #default="scope">
-							<el-input v-model="scope.row.materialName" disabled/>
+							<el-input v-model="scope.row.materialName" :disabled="form.id != null">
+								<template #append>
+									<el-button @click="openMaterialSelect = true;currentMaterialRow = scope.row" :disabled="form.id != null">选择</el-button>
+								</template>
+							</el-input>
 						</template>
 					</el-table-column>
 					<el-table-column label="消耗数量" prop="usageQuantity" width="auto">
@@ -164,10 +168,14 @@
 		<!-- 选择生产计划排产 -->
 		<ProductScheduleSelect :open="materialSelectOpen" @onCancel="handleMaterialCancel"
 			@onSelected="handleMaterialSelected"></ProductScheduleSelect>
+		
+		<MaterialSelect :open="openMaterialSelect" @onCancel="openMaterialSelect = false"
+			@onSelected="handleMaterial"></MaterialSelect>
 	</div>
 </template>
 
 <script setup name="ProductJob">
+	import MaterialSelect from "@/components/Material/MaterialSelect"
 	import { getProductSchedule } from "@/api/mesPlan/productSchedule";
 	import ProductScheduleSelect from '@/components/product/ProductScheduleSelect';
 	import {
@@ -451,6 +459,15 @@
 	function handleMaterialCancel() {
 		materialSelectOpen.value = false;
 	}
-
+	
+	
+	const openMaterialSelect = ref(false)
+	const currentMaterialRow = ref(null);
+	function handleMaterial(rows){
+		const row = rows[0];
+		currentMaterialRow.value.materialId = row.id;
+		currentMaterialRow.value.materialName = row.name;
+		openMaterialSelect.value = false;
+	}
 	getList();
 </script>

@@ -257,7 +257,7 @@
 	function handleAdd() {
 		reset();
 		open.value = true;
-		title.value = "添加能效预警";
+		title.value = "添加能效检测点";
 	}
 
 	/** 修改按钮操作 */
@@ -267,7 +267,7 @@
 		getCheckpoint(_id).then(response => {
 			form.value = response.data;
 			open.value = true;
-			title.value = "修改能效预警";
+			title.value = "修改能效检测点";
 		});
 	}
 

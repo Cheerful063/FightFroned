@@ -8,8 +8,8 @@
 				<el-input v-model="queryParams.productFinishNo" placeholder="请输入完工单号" clearable
 					@keyup.enter="handleQuery" />
 			</el-form-item>
-			<el-form-item label="计划编号" prop="productScheduleId">
-				<el-input v-model="queryParams.productScheduleId" placeholder="请输入计划排产编号" clearable
+			<el-form-item label="计划编号" prop="productPlanNo">
+				<el-input v-model="queryParams.productPlanNo" placeholder="请输入计划排产编号" clearable
 					@keyup.enter="handleQuery" />
 			</el-form-item>
 			<el-form-item label="作业名称" prop="productJobName">
@@ -25,7 +25,7 @@
 					@keyup.enter="handleQuery" />
 			</el-form-item>
 			
-			<el-form-item label="生产日期" style="width: 308px">
+			<el-form-item label="生产日期" style="width: 308px;font-weight: bold;">
 				<el-date-picker v-model="daterangeProductDate" value-format="YYYY-MM-DD" type="daterange"
 					range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
 			</el-form-item>
@@ -39,13 +39,12 @@
 						:value="dict.value" />
 				</el-select>
 			</el-form-item>
-			<el-form-item label="检验人" prop="checkUser">
-				<el-input v-model="queryParams.checkUser" placeholder="请输入检验人" clearable @keyup.enter="handleQuery" />
+			<el-form-item label="检验人" prop="checkUserName">
+				<el-input v-model="queryParams.checkUserName" placeholder="请输入检验人" clearable @keyup.enter="handleQuery" />
 			</el-form-item>
-			<el-form-item label="检验时间" prop="checkDate">
-				<el-date-picker clearable v-model="queryParams.checkDate" type="date" value-format="YYYY-MM-DD"
-					placeholder="请选择检验时间">
-				</el-date-picker>
+			<el-form-item label="检验时间" style="width: 308px;font-weight: bold;">
+			    <el-date-picker v-model="daterangeCheckDate" value-format="YYYY-MM-DD" type="daterange"
+			        range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
 			</el-form-item>
 			<el-form-item>
 				<el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
@@ -82,8 +81,7 @@
 			<el-table-column label="编号" align="center" prop="id" />
 			<el-table-column label="流水号" align="center" prop="serialNo" />
 			<!-- <el-table-column label="计划排产编号" align="center" prop="productScheduleId" /> -->
-			<el-table-column label="计划编号" align="center" prop="productPlanId" />
-			<!-- <el-table-column label="生产计划编号" align="center" prop="productPlanId" /> -->
+			<el-table-column label="计划编号" align="center" prop="productPlanNo" />
 			<el-table-column label="完工单号" align="center" prop="productFinishNo" />
 			<el-table-column label="作业名称" align="center" prop="productJobName" />
 			<el-table-column label="产线名称" align="center" prop="productLineName" />
@@ -116,7 +114,7 @@
 					<span>{{ parseTime(scope.row.checkDate, '{y}-{m}-{d}') }}</span>
 				</template>
 			</el-table-column>
-			<el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+			<el-table-column label="操作" align="center" width="160px" class-name="small-padding fixed-width">
 				<template #default="scope">
 					<el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
 						v-hasPermi="['mesCheck:productCheck:edit']">修改
@@ -193,6 +191,7 @@
 </template>
 
 <script setup name="ProductCheck">
+	import { listUser } from "@/api/system/user"
 	import StandardSelect from "@/components/MesCheck/StandardSelect";
 	import ProductFinishSelect from "@/components/product/ProductFinishSelect";
 	import {
@@ -270,6 +269,7 @@
 	const total = ref(0);
 	const title = ref("");
 	const daterangeProductDate = ref([]);
+	const daterangeCheckDate = ref([]);
 	const data = reactive({
 		form: {},
 		queryParams: {
@@ -319,6 +319,12 @@
 		form,
 		rules
 	} = toRefs(data);
+	
+	const userList = ref([]);
+	listUser({pageNum:1,pageSize:999}).then(res => {
+		userList.value = res.rows;
+		getList();
+	})
 
 	/** 查询产品检验单列表 */
 	function getList() {
@@ -328,6 +334,20 @@
 			queryParams.value.params["beginProductDate"] = daterangeProductDate.value[0];
 			queryParams.value.params["endProductDate"] = daterangeProductDate.value[1];
 		}
+		if (null != daterangeCheckDate && '' != daterangeCheckDate) {
+			queryParams.value.params["beginCheckDate"] = daterangeCheckDate.value[0];
+			queryParams.value.params["endCheckDate"] = daterangeCheckDate.value[1];
+		}
+		
+		const kw = queryParams.value.checkUserName;
+		if(kw){
+			const hit = userList.value.find(u => u.nickName && u.nickName.includes(kw));
+			queryParams.value.checkUser = hit ? String(hit.userId) : '-1';
+		}else{
+			queryParams.value.checkUser = null;
+		}
+		
+		
 		listProductCheck(queryParams.value).then(response => {
 			productCheckList.value = response.rows;
 			total.value = response.total;
@@ -365,7 +385,8 @@
 			remark: null,
 			checkUser: null,
 			checkDate: null,
-			checkItemName: null
+			checkItemName: null,
+			checkUserName: null,
 		};
 		proxy.resetForm("productCheckRef");
 	}
@@ -379,6 +400,7 @@
 	/** 重置按钮操作 */
 	function resetQuery() {
 		daterangeProductDate.value = [];
+		daterangeCheckDate.value = [];
 		proxy.resetForm("queryRef");
 		handleQuery();
 	}
@@ -477,5 +499,5 @@
 	    form.value.minValue = row.minValue;
 	    standardSelectOpen.value = false;
 	}
-	getList();
+	// getList();
 </script>

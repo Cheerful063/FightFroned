@@ -4,14 +4,14 @@
 			<el-form-item label="流水号" prop="serialNo">
 				<el-input v-model="queryParams.serialNo" placeholder="请输入流水号" clearable @keyup.enter="handleQuery" />
 			</el-form-item>
-			<el-form-item label="领料单号" prop="materialRequisitionId">
-				<el-input v-model="queryParams.materialRequisitionId" placeholder="请输入领料单号" clearable
+			<el-form-item label="领料单号" prop="materialRequisitionNo">
+				<el-input v-model="queryParams.materialRequisitionNo" placeholder="请输入领料单号" clearable
 					@keyup.enter="handleQuery" />
 			</el-form-item>
-			<el-form-item label="检验人" prop="checkUser">
-				<el-input v-model="queryParams.checkUser" placeholder="请输入检验人" clearable @keyup.enter="handleQuery" />
+			<el-form-item label="检验人" prop="checkUserName">
+				<el-input v-model="queryParams.checkUserName" placeholder="请输入检验人" clearable @keyup.enter="handleQuery" />
 			</el-form-item>
-			<el-form-item label="检验时间" style="width: 308px">
+			<el-form-item label="检验时间" style="width: 308px;font-weight: bold;">
 				<el-date-picker v-model="daterangeCheckDate" value-format="YYYY-MM-DD" type="daterange"
 					range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker>
 			</el-form-item>
@@ -49,7 +49,7 @@
 			<el-table-column type="selection" width="55" align="center" />
 			<el-table-column label="编号" align="center" prop="id" />
 			<el-table-column label="流水号" align="center" prop="serialNo" />
-			<el-table-column label="领料单号" align="center" prop="materialRequisitionId" />
+			<el-table-column label="领料单号" align="center" prop="materialRequisitionNo" />
 			<el-table-column label="物料名称" align="center" prop="materialName" />
 			<el-table-column label="规格" align="center" prop="materialSpec" />
 			<el-table-column label="型号" align="center" prop="materialModel" />
@@ -72,7 +72,7 @@
 					<span>{{ parseTime(scope.row.checkDate, '{y}-{m}-{d}') }}</span>
 				</template>
 			</el-table-column>
-			<el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+			<el-table-column label="操作" align="center" width="160px" class-name="small-padding fixed-width">
 				<template #default="scope">
 					<el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
 						v-hasPermi="['mesCheck:materialCheck:edit']">修改
@@ -165,6 +165,10 @@
 </template>
 
 <script setup name="MaterialCheck">
+	import {
+		listUser
+	} from "@/api/system/user"
+	
 	import RequisitionSelect from "@/components/product/RequisitionSelect";
 	import { getRequisitionApply } from "@/api/mesProduct/requisitionApply";
 	
@@ -237,7 +241,8 @@
 			serialNo: null,
 			materialRequisitionId: null,
 			checkUser: null,
-			checkDate: null
+			checkDate: null,
+			checkUserName: null,
 		},
 		rules: {
 			materialRequisitionNo: [{
@@ -284,6 +289,12 @@
 		form,
 		rules
 	} = toRefs(data);
+	
+	const userList =ref([]);
+	listUser({pageNum:1,pageSize:999}).then(res => {
+		userList.value = res.rows;
+		getList();
+	})
 
 	/** 查询物料检验单列表 */
 	function getList() {
@@ -293,6 +304,17 @@
 			queryParams.value.params["beginCheckDate"] = daterangeCheckDate.value[0];
 			queryParams.value.params["endCheckDate"] = daterangeCheckDate.value[1];
 		}
+		
+		const kw = queryParams.value.checkUserName;
+		if(kw){
+			const hit = userList.value.find(u => u.nickName && u.nickName.includes(kw));
+			queryParams.value.checkUser = hit ? String(hit.userId) : '-1';
+		}else{
+			queryParams.value.checkUser = null;
+		}
+		
+		
+		
 		listMaterialCheck(queryParams.value).then(response => {
 			materialCheckList.value = response.rows;
 			total.value = response.total;
@@ -444,5 +466,5 @@
 		materialSelectOpen.value = false;
 	}
 
-	getList();
+	// getList();
 </script>
