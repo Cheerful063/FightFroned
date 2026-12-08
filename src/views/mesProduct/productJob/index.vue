@@ -137,8 +137,8 @@
 					<el-table-column label="物料" prop="materialName" width="auto" >
 						<template #default="scope">
 							<el-input v-model="scope.row.materialName" :disabled="form.id != null">
-								<template #append>
-									<el-button @click="openMaterialSelect = true;currentMaterialRow = scope.row" :disabled="form.id != null">选择</el-button>
+								<template #append v-if="form.id == null">
+									<el-button @click="openMaterialSelect = true;currentMaterialRow = scope.row" >选择</el-button>
 								</template>
 							</el-input>
 						</template>
