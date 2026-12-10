@@ -33,8 +33,8 @@
         </template>
       </el-table-column>
       <el-table-column label="收货地址" align="center" prop="address" />
-      <el-table-column label="联系人" align="center" prop="customerContact" />
-      <el-table-column label="联系电话" align="center" prop="customerContactTel" />
+      <el-table-column label="联系人" align="center" prop="contact" />
+      <el-table-column label="联系电话" align="center" prop="contactTel" />
       <el-table-column label="承运人" align="center" prop="carrierUser" :formatter="carrierUserFormat" />
       <el-table-column label="运输距离" align="center" prop="distance">
         <template #default="scope">
