@@ -332,7 +332,7 @@ export default {
           this.getWhRegionOpts(item.warehouseId, index);
           this.getWhLocationOpts(item.whRegionId, index);
         })
-        this.title = "查看承运单详情";
+        this.title = "查看承运详情";
       });
     },
   }
