@@ -1,0 +1,1 @@
+import{_ as t,o as n,c as a,K as c,k as e}from"./index-o5aGubYh.js";const o={},s=e("h1",null,"materialTag",-1),r=e("h1",null,"物料标签模板页面",-1);function _(l,d){return n(),a(c,null,[s,r],64)}const f=t(o,[["render",_]]);export{f as default};

@@ -1,0 +1,1 @@
+import{T as t}from"./index-o5aGubYh.js";function e(u){return t({url:"/purchase/supplierAudit/list",method:"get",params:u})}function p(u){return t({url:"/purchase/supplierAudit/"+u,method:"get"})}function i(u){return t({url:"/purchase/supplierAudit",method:"put",data:u})}export{p as g,e as l,i as u};
