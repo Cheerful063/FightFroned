@@ -1,1 +1,0 @@
-import{T as t}from"./index-o5aGubYh.js";function r(){return t({url:"/material/materialInventory/regionList",method:"get"})}function o(){return t({url:"/material/materialInventory/locationList",method:"get"})}export{o as a,r as l};

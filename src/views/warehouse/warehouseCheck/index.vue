@@ -121,13 +121,7 @@
 		<!-- 添加或修改盘点单对话框 -->
 		<el-dialog :title="title" v-model="open" width="800px" append-to-body>
 			<el-form ref="warehouseCheckRef" :model="form" :rules="rules" label-width="80px">
-				<!-- <el-form-item label="单据号" prop="serialNo">
-					<el-input v-model="form.serialNo" placeholder="请输入单据号" disabled />
-				</el-form-item> -->
 				<el-form-item label="物料" prop="materialId">
-					<!-- <el-select v-model="form.materialId" placeholder="请选择物料编号" style="width: 100%;" >
-						<el-option v-for="material in materialInfoList" :key="material.id" :value="material.id" :label="material.name"></el-option>
-					</el-select> -->
 					<el-input v-model="form.materialName" placeholder="请选择物料编号" readonly>
 						<template #append>
 							<el-button @click="openMaterialSelect = true">选择</el-button>
@@ -195,6 +189,7 @@
 
 		<MaterialSelect :open="openMaterialSelect" @onCancel="openMaterialSelect = false" @onSelected="handleMaterial">
 		</MaterialSelect>
+		
 
 	</div>
 </template>
@@ -248,7 +243,6 @@
 	const {
 		wms_check_type
 	} = proxy.useDict('wms_check_type')
-
 
 
 
@@ -491,7 +485,7 @@
 		form.value.whLocationId = null;
 		form.value.batchNo = null;
 		form.value.inventory = null;
-		//查库存表 目的：带回仓库
+		//查库存表   目的：带回仓库
 		listMaterialInventory({materialId :row.id,pageNum:1,pageSize:999}).then(res => {
 			const whouse = res.rows[0]
 			// console.log(whouse)
